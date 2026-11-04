@@ -32,6 +32,9 @@ return {
 				formatters_by_ft.elm = { "elm_format" }
 			end
 
+			if vim.fn.executable("terraform") == 1 then
+				formatters_by_ft.terraform = { "terraform_fmt" }
+			end
 			return {
 				notify_on_error = false,
 				format_on_save = function(bufnr)

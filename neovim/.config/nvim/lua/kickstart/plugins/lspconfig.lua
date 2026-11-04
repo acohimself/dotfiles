@@ -160,7 +160,8 @@ return {
 				rust_analyzer = {
 					settings = {
 						["rust-analyzer"] = {
-							checkOnSave = {
+							checkOnSave = true,
+							check = {
 								command = "clippy",
 							},
 						},
@@ -185,7 +186,9 @@ return {
 			if vim.fn.executable("php") == 1 then
 				servers.intelephense = {}
 			end
-
+			if vim.fn.executable("terraform") == 1 then
+				servers.terraformls = {}
+			end
 			-- Ensure the servers and tools above are installed
 			--  To check the current status of installed tools and/or manually install
 			--  other tools, you can run

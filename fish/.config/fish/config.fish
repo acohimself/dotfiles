@@ -60,3 +60,7 @@ end
 if test -f ~/.config/fish/functions/fzf_key_bindings.fish
     source ~/.config/fish/functions/fzf_key_bindings.fish
 end
+
+# opencode
+fish_add_path /Users/aco/.opencode/bin
+export PATH="$HOME/.local/bin:$PATH"
