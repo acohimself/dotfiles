@@ -60,4 +60,17 @@ vim.opt.cursorline = true
 -- Minimal number of screen lines to keep above and below the cursor.
 vim.opt.scrolloff = 10
 
+-- Reload buffers changed on disk (git checkout, formatters, other tools), so
+-- language servers like rust-analyzer don't keep reporting errors in stale text.
+vim.o.autoread = true
+vim.api.nvim_create_autocmd({ 'FocusGained', 'BufEnter', 'CursorHold' }, {
+  group = vim.api.nvim_create_augroup('autoread-checktime', { clear = true }),
+  callback = function()
+    -- :checktime isn't allowed in the command-line window (E11).
+    if vim.fn.getcmdwintype() == '' then
+      vim.cmd 'checktime'
+    end
+  end,
+})
+
 -- vim: ts=2 sts=2 sw=2 et

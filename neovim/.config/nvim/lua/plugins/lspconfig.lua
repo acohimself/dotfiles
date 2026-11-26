@@ -168,6 +168,21 @@ return {
 					},
 				},
 
+				taplo = {
+					settings = {
+						evenBetterToml = {
+							schema = {
+								-- taplo 0.10 can't parse the current SchemaStore catalog, so
+								-- point at the Cargo.toml schema directly.
+								catalogs = {},
+								associations = {
+									["Cargo\\.toml$"] = "https://json.schemastore.org/cargo.json",
+								},
+							},
+						},
+					},
+				},
+
 				lua_ls = lua_config,
 			}
 
